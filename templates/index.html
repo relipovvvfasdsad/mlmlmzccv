@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy Browser Local</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <main class="app">
+    <header>
+      <h1>Proxy Browser</h1>
+      <p>Локальный мини-браузер с DuckDuckGo и поддержкой кастомных прокси.</p>
+    </header>
+
+    <section class="panel controls">
+      <div class="row">
+        <input id="urlInput" placeholder="https://example.com" />
+        <button id="openBtn">Открыть</button>
+      </div>
+      <div class="row">
+        <input id="searchInput" placeholder="Поиск через DuckDuckGo" />
+        <button id="searchBtn">Искать</button>
+      </div>
+      <div class="row grid3">
+        <select id="proxyType">
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+          <option value="socks5">SOCKS5</option>
+          <option value="socks4">SOCKS4</option>
+        </select>
+        <input id="proxyUrl" placeholder="127.0.0.1:8081 или user:pass@host:port" />
+        <button id="saveProxyBtn">Сохранить прокси</button>
+      </div>
+      <small>Поддерживаются прокси вида <code>host:port</code> или полные URL.</small>
+    </section>
+
+    <section class="panel bookmarks">
+      <div class="bookmarks-head">
+        <h2>Букмарки</h2>
+        <button id="addBookmarkBtn">Добавить текущую</button>
+      </div>
+      <ul id="bookmarksList"></ul>
+    </section>
+
+    <section class="panel viewer">
+      <iframe id="viewer" title="proxy viewer"></iframe>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
